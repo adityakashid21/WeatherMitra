@@ -32,7 +32,9 @@ local.properties
 *.hprof
 .cxx/
 *.keystore
-!debug.keystore
+# Never include debug or release keystores
+# debug.keystore is ignored (do not force-include)
+# release keystores should not be in repo
 .kotlin/
 
 # node.js
@@ -40,6 +42,7 @@ local.properties
 node_modules/
 npm-debug.log
 yarn-error.log
+*.log
 
 # fastlane
 #
@@ -73,3 +76,10 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Env files and secrets
+.env
+.env.*
+*.env
+*.env.local
+**/.xcode.env.local
